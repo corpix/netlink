@@ -264,6 +264,9 @@ func qdiscPayload(req *nl.NetlinkRequest, qdisc Qdisc) error {
 		if qdisc.Limit > 0 {
 			options.AddRtAttr(nl.TCA_FQ_CODEL_LIMIT, nl.Uint32Attr((uint32(qdisc.Limit))))
 		}
+		if qdisc.Target > 0 {
+			options.AddRtAttr(nl.TCA_FQ_CODEL_TARGET, nl.Uint32Attr((uint32(qdisc.Target))))
+		}
 		if qdisc.Interval > 0 {
 			options.AddRtAttr(nl.TCA_FQ_CODEL_INTERVAL, nl.Uint32Attr((uint32(qdisc.Interval))))
 		}
